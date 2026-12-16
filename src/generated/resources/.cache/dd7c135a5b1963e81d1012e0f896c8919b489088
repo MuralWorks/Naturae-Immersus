@@ -1,5 +1,5 @@
-// 1.21.1	2026-11-24T15:07:15.8990302	Tags for minecraft:block mod id naturae_immersus
+// 1.21.1	2026-12-06T20:10:25.6299964	Tags for minecraft:block mod id naturae_immersus
 4e221ebc4a64aea55453c556333f07d1f13e2391 data/minecraft/tags/block/leaves.json
 6ba4424a56ff78d9130f64e663ae9c28c82a785b data/minecraft/tags/block/logs_that_burn.json
-464cf53be712986935df76877eaf3119ae78ade3 data/minecraft/tags/block/mineable/pickaxe.json
+ec9242516c8cf8b6af2ae90d37f9bfcbd3b670b7 data/minecraft/tags/block/mineable/pickaxe.json
 7e1336b9ff7db710b13af780f97db431792cef5d data/naturae_immersus/tags/block/salt_blocks.json

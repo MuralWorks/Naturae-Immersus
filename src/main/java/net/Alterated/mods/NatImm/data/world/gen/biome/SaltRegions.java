@@ -8,15 +8,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.biome.*;
 
 public class SaltRegions {
-    private static void globalOverworldGeneration(BiomeGenerationSettings.Builder builder, int... wanted) {
-        for (int i = 0; i < wanted.length; i++) {
-            if (wanted[i] == 1) { BiomeDefaultFeatures.addDefaultCarversAndLakes(builder); }
-            if (wanted[i] == 2) { BiomeDefaultFeatures.addDefaultCrystalFormations(builder); }
-            if (wanted[i] == 3) { BiomeDefaultFeatures.addDefaultUndergroundVariety(builder); }
-            if (wanted[i] == 4) { BiomeDefaultFeatures.addDefaultSprings(builder); }
-            if (wanted[i] == 5) { BiomeDefaultFeatures.addSurfaceFreezing(builder); }
-        }
-    }
 
     protected static Biome saltCanyon(BootstrapContext<Biome> context) {
         MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
@@ -27,7 +18,7 @@ public class SaltRegions {
         BiomeGenerationSettings.Builder biomeBuilder =
                 new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
 
-        globalOverworldGeneration(biomeBuilder, 2, 3);
+        NimBiomesHolder.globalOverworldGeneration(biomeBuilder, 2, 3);
         BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
         BiomeDefaultFeatures.addExtraGold(biomeBuilder);
 
@@ -54,7 +45,7 @@ public class SaltRegions {
         BiomeGenerationSettings.Builder biomeBuilder =
                 new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
 
-        globalOverworldGeneration(biomeBuilder, 2, 3);
+        NimBiomesHolder.globalOverworldGeneration(biomeBuilder, 2, 3);
         BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
         BiomeDefaultFeatures.addExtraGold(biomeBuilder);
 

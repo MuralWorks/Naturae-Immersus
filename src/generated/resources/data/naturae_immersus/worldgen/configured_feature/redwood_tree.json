@@ -22,8 +22,8 @@
       },
       "radius": {
         "type": "minecraft:uniform",
-        "max_inclusive": 4,
-        "min_inclusive": 2
+        "max_inclusive": 1,
+        "min_inclusive": 0
       }
     },
     "foliage_provider": {
@@ -47,7 +47,7 @@
     },
     "trunk_placer": {
       "type": "minecraft:giant_trunk_placer",
-      "base_height": 23,
+      "base_height": 18,
       "height_rand_a": 8,
       "height_rand_b": 4
     },

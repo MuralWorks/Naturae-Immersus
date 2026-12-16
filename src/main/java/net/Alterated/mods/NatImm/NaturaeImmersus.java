@@ -1,6 +1,7 @@
 package net.Alterated.mods.NatImm;
 
 import com.mojang.logging.LogUtils;
+import net.Alterated.mods.NatImm.data.world.features.NimFeatures;
 import net.Alterated.mods.NatImm.data.world.gen.regions.NimForestRegion;
 import net.Alterated.mods.NatImm.data.world.gen.regions.NimSaltRegion;
 import net.Alterated.mods.NatImm.data.world.gen.surface.NimSurfaceRules;
@@ -50,6 +51,8 @@ public class NaturaeImmersus {
         NimBlocks.register(modEventBus);
         NimItems.register(modEventBus);
 
+        NimFeatures.register(modEventBus);
+
         CREATIVE_MODE_TABS.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
@@ -83,6 +86,9 @@ public class NaturaeImmersus {
                         output.accept(NimItems.SALT_CRYSTALS_GREY_ITEM.get());
                         output.accept(NimItems.SALT_CRYSTALS_GREEN_ITEM.get());
                         output.accept(NimItems.SALT_CRYSTALS_BLACK_ITEM.get());
+
+                        output.accept(NimItems.WHITE_SALT_STALAGMITE_ITEM.get());
+                        output.accept(NimItems.RED_SALT_STALAGMITE_ITEM.get());
 
                         output.accept(NimItems.SALT_CRYSTALS.get());
 

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": [
+      { "model": "naturae_immersus:block/salt_crystals_red" },
+      { "model": "naturae_immersus:block/salt_crystals_red", "y": 180 }
+    ]
+  }
+}

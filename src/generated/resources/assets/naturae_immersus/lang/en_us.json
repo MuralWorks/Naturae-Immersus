@@ -1,4 +1,5 @@
 {
+  "block.naturae_immersus.red_salt_stalagmite": "Red Salt Stalagmite",
   "block.naturae_immersus.redwood_leaves": "Redwood Leaves",
   "block.naturae_immersus.redwood_log": "Redwood Logs",
   "block.naturae_immersus.redwood_sapling": "Redwood Sapling",
@@ -7,6 +8,7 @@
   "block.naturae_immersus.salt_crystals_grey": "Grey Salt Crystal Block",
   "block.naturae_immersus.salt_crystals_red": "Red Salt Crystal Block",
   "block.naturae_immersus.salt_crystals_white": "White Salt Crystal Block",
+  "block.naturae_immersus.white_salt_stalagmite": "White Salt Stalagmite",
   "creativemodetab.naturae_immersus.naturae_immersus_common": "Naturae Immersus Common",
   "item.naturae_immersus.salt_crystals": "Salt Crystals"
 }

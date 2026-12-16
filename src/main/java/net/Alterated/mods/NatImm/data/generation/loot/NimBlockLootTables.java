@@ -31,7 +31,10 @@ public class NimBlockLootTables extends BlockLootSubProvider {
     protected void generate() {
         this.dropSelf(
                 NimBlocks.REDWOOD_SAPLING.get(),
-                NimBlocks.REDWOOD_LOG.get()
+                NimBlocks.REDWOOD_LOG.get(),
+
+                NimBlocks.WHITE_SALT_STALAGMITE.get(),
+                NimBlocks.RED_SALT_STALAGMITE.get()
         );
 
         this.add(NimBlocks.REDWOOD_LEAVES.get(), createLeavesDrops(NimBlocks.REDWOOD_LEAVES.get(), NimBlocks.REDWOOD_SAPLING.get(), 0.2F));
@@ -48,7 +51,11 @@ public class NimBlockLootTables extends BlockLootSubProvider {
         return NimBlocks.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
     }
 
-    protected void createSaltCrystalBlockDrops(Block block, Item item, float lowerBound, float higherBound) {
+    protected void createSaltCrystalBlockDrops(
+            Block block,
+            Item item,
+            float lowerBound, float higherBound
+    ) {
         HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         this.add(
                 block,
@@ -66,7 +73,8 @@ public class NimBlockLootTables extends BlockLootSubProvider {
             Item itemA, int weightA,
             Item itemB, int weightB,
             float lowerBoundA, float higherBoundA,
-            float lowerBoundB, float higherBoundB) {
+            float lowerBoundB, float higherBoundB
+    ) {
 
         HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
 

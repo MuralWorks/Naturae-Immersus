@@ -2,6 +2,7 @@ package net.Alterated.mods.NatImm.registries.init;
 
 import net.Alterated.mods.NatImm.NaturaeImmersus;
 import net.Alterated.mods.NatImm.data.world.features.tree.NimTreeGrower;
+import net.Alterated.mods.NatImm.registries.registry.block.StalagmiteBlock;
 import net.Alterated.mods.NatImm.registries.registry.block.wood.FlammableRotatedWoodBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;
@@ -100,6 +101,25 @@ public class NimBlocks {
                                     .noOcclusion()
                     )
             );
+
+    public static final DeferredHolder<Block, Block> WHITE_SALT_STALAGMITE = BLOCKS.register(
+            "white_salt_stalagmite",
+            () -> new StalagmiteBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(1.5F, 3.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.POINTED_DRIPSTONE)
+                    .noOcclusion())
+    );
+    public static final DeferredHolder<Block, Block> RED_SALT_STALAGMITE = BLOCKS.register(
+            "red_salt_stalagmite",
+            () -> new StalagmiteBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_RED)
+                    .strength(1.5F, 3.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.POINTED_DRIPSTONE)
+                    .noOcclusion())
+    );
 
     public static <T extends Block> DeferredHolder<Item, Item> registerBlockItem(String name, DeferredHolder<Block, T> blockHolder) {
         return NimItems.ITEMS.register(name, () -> new BlockItem(blockHolder.get(), new Item.Properties()));

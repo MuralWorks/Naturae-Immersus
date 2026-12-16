@@ -30,6 +30,9 @@ public class NimEnUsProvider extends LanguageProvider {
         add(NimBlocks.REDWOOD_LEAVES.get(), "Redwood Leaves");
         add(NimBlocks.REDWOOD_SAPLING.get(), "Redwood Sapling");
 
+        add(NimBlocks.WHITE_SALT_STALAGMITE.get(), "White Salt Stalagmite");
+        add(NimBlocks.RED_SALT_STALAGMITE.get(), "Red Salt Stalagmite");
+
         // Items
         add(NimItems.SALT_CRYSTALS.get(), "Salt Crystals");
     }

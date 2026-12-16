@@ -1,0 +1,6 @@
+{
+  "parent": "naturae_immersus:block/redwood_sapling",
+  "textures": {
+    "layer0": "naturae_immersus:block/redwood_sapling"
+  }
+}

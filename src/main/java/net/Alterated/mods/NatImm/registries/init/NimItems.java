@@ -52,6 +52,15 @@ public class NimItems {
             NimBlocks.REDWOOD_SAPLING
     );
 
+    public static final DeferredHolder<Item, Item> WHITE_SALT_STALAGMITE_ITEM = NimBlocks.registerBlockItem(
+            "white_salt_stalagmite",
+            NimBlocks.WHITE_SALT_STALAGMITE
+    );
+    public static final DeferredHolder<Item, Item> RED_SALT_STALAGMITE_ITEM = NimBlocks.registerBlockItem(
+            "red_salt_stalagmite",
+            NimBlocks.RED_SALT_STALAGMITE
+    );
+
     public static void register(IEventBus modEventbus) {
         ITEMS.register(modEventbus);
     }

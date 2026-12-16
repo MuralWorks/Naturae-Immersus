@@ -1,9 +1,11 @@
-// 1.21.1	2026-11-24T13:36:46.987949	Loot Tables
+// 1.21.1	2026-12-14T12:00:13.8887582	Loot Tables
 dcea4ca87d7338286b39ffd82c4afbbddef6aa75 data/naturae_immersus/loot_table/blocks/redwood_leaves.json
 c74c3e64398bad4854aee2ae3d05096eb2f304a8 data/naturae_immersus/loot_table/blocks/redwood_log.json
 984a9e2de8c71b49d360162ee8b26957458d5b17 data/naturae_immersus/loot_table/blocks/redwood_sapling.json
+a7dd74b794e69d0b737e3a0743b4a1771b140e7a data/naturae_immersus/loot_table/blocks/red_salt_stalagmite.json
 ebcf327220f2aba00766eb1e68acdde3cf849a42 data/naturae_immersus/loot_table/blocks/salt_crystals_black.json
 021aa8e7a28694222d3b8a62e12327998a40bcb7 data/naturae_immersus/loot_table/blocks/salt_crystals_green.json
 4516a8bcc2bccad5f1e820fccdc2314a5703e62b data/naturae_immersus/loot_table/blocks/salt_crystals_grey.json
 477c4fac427bdd93eb0358e8afeec8c0cb92340b data/naturae_immersus/loot_table/blocks/salt_crystals_red.json
 87e0d5c32a8c9621b731a23dcbaf2ee4bc557560 data/naturae_immersus/loot_table/blocks/salt_crystals_white.json
+b335ecc16b896ff46539909ad1cc8d86ee300f7f data/naturae_immersus/loot_table/blocks/white_salt_stalagmite.json

@@ -67,18 +67,15 @@ public class NimSurfaceRules {
                     ? top
                     : Math.min(top, bottom + ((i + 1) * variance));
 
-            // Build a seeded permutation selector for this specific band using world-seeded noise
             SurfaceRules.RuleSource[] seededChoices = new SurfaceRules.RuleSource[count];
             for (int j = 0; j < count; j++) {
-                // Shift the noise threshold window per band 'i' so each band picks a different order
                 int shiftedIndex = (i + j) % count;
                 double minNoise = -1.0 + (2.0 * j / count);
                 double maxNoise = (j + 1 == count) ? 1.0 : -1.0 + (2.0 * (j + 1) / count);
 
-                // Wrap every choice except the fallback last one in a seeded noise condition
                 if (j + 1 < count) {
                     seededChoices[j] = SurfaceRules.ifTrue(
-                            SurfaceRules.noiseCondition(net.minecraft.world.level.levelgen.Noises.SURFACE_SECONDARY, minNoise, maxNoise),
+                            SurfaceRules.noiseCondition(Noises.SURFACE_SECONDARY, minNoise, maxNoise),
                             blockRules[shiftedIndex]
                     );
                 } else {
@@ -93,25 +90,54 @@ public class NimSurfaceRules {
     }
 
     public static SurfaceRules.RuleSource makeOverworldRules() {
-
+        // Salt Strata
         SurfaceRules.RuleSource layerA = SurfaceRules.state(NimBlocks.SALT_CRYSTALS_RED.get().defaultBlockState());
         SurfaceRules.RuleSource layerB = SurfaceRules.state(NimBlocks.SALT_CRYSTALS_WHITE.get().defaultBlockState());
         SurfaceRules.RuleSource layerC = SurfaceRules.state(NimBlocks.SALT_CRYSTALS_GREY.get().defaultBlockState());
         SurfaceRules.RuleSource layerD = SurfaceRules.state(NimBlocks.SALT_CRYSTALS_GREEN.get().defaultBlockState());
         SurfaceRules.RuleSource layerE = SurfaceRules.state(NimBlocks.SALT_CRYSTALS_BLACK.get().defaultBlockState());
 
+        // Redwood Forest patches
+        SurfaceRules.RuleSource PODZOL = SurfaceRules.state(Blocks.PODZOL.defaultBlockState());
+        SurfaceRules.RuleSource COARSE_DIRT = SurfaceRules.state(Blocks.COARSE_DIRT.defaultBlockState());
+
+        SurfaceRules.ConditionSource isPodzol = SurfaceRules.noiseCondition(Noises.SURFACE, 0.25D, 1.0D);
+        SurfaceRules.ConditionSource isCoarseDirt = SurfaceRules.noiseCondition(Noises.SURFACE, -0.25D, 0.0D);
+
+        // 2. ONLY return a block when a noise condition matches (NO fallback block!)
+        SurfaceRules.RuleSource patchPaint = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(isPodzol, PODZOL),
+                SurfaceRules.ifTrue(isCoarseDirt, COARSE_DIRT)
+        );
+
+        // 3. Guard it so patches don't paint underwater or onto sheer cliffs
+        SurfaceRules.RuleSource safePatches = SurfaceRules.ifTrue(
+                SurfaceRules.ON_FLOOR,
+                SurfaceRules.ifTrue(
+                        SurfaceRules.waterBlockCheck(0, 0), // Must be above water
+                        SurfaceRules.ifTrue(
+                                SurfaceRules.not(SurfaceRules.steep()), // Don't paint on vertical cliff faces
+                                patchPaint
+                        )
+                )
+        );
+
         return SurfaceRules.sequence(
                 SurfaceRules.ifTrue(
                         SurfaceRules.isBiome(NimBiomesHolder.SALT_CANYON),
                         SurfaceRules.sequence(
 
-                                createStrata(50, 7, 80, layerA, layerB, layerC, layerD, layerE),
+                                createStrata(20, 7, 40, layerA, layerB, layerC, layerD, layerE),
 
-                                createStrata(80, 5, 110, layerA, layerB, layerC, layerD, layerE),
+                                createStrata(40, 7, 60, layerA, layerB, layerC, layerD, layerE),
 
-                                createStrata(110, 8, 140, layerA, layerB, layerC, layerD, layerE),
+                                createStrata(60, 5, 80, layerA, layerB, layerC, layerD, layerE),
 
-                                createStrata(140, 8, 170, layerA, layerB, layerC, layerD, layerE),
+                                createStrata(80, 8, 100, layerA, layerB, layerC, layerD, layerE),
+
+                                createStrata(120, 8, 140, layerA, layerB, layerC, layerD, layerE),
+
+                                createStrata(140, 8, 160, layerA, layerB, layerC, layerD, layerE),
 
                                 layerA
                         )
@@ -120,16 +146,24 @@ public class NimSurfaceRules {
                         SurfaceRules.isBiome(NimBiomesHolder.SALT_CAVES),
                         SurfaceRules.sequence(
 
-                                createStrata(-30, 7, 0, layerA, layerB, layerC, layerD, layerE),
+                                createStrata(-50, 7, -30, layerA, layerB, layerC, layerD, layerE),
 
-                                createStrata(0, 5, 30, layerA, layerB, layerC, layerD, layerE),
+                                createStrata(-30, 7, 10, layerA, layerB, layerC, layerD, layerE),
 
-                                createStrata(30, 8, 60, layerA, layerB, layerC, layerD, layerE),
+                                createStrata(10, 7, 30, layerA, layerB, layerC, layerD, layerE),
 
-                                createStrata(60, 8, 90, layerA, layerB, layerC, layerD, layerE),
+                                createStrata(30, 5, 50, layerA, layerB, layerC, layerD, layerE),
+
+                                createStrata(50, 8, 70, layerA, layerB, layerC, layerD, layerE),
+
+                                createStrata(70, 8, 90, layerA, layerB, layerC, layerD, layerE),
 
                                 layerA
                         )
+                ),
+                SurfaceRules.ifTrue(
+                        SurfaceRules.isBiome(NimBiomesHolder.REDWOOD_FOREST),
+                        safePatches
                 )
         );
     }

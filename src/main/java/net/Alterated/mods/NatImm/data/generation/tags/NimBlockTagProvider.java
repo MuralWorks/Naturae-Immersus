@@ -21,7 +21,8 @@ public class NimBlockTagProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(NimBlocks.SALT_CRYSTALS_RED.get());
+                .add(NimBlocks.SALT_CRYSTALS_RED.get())
+                .add(NimBlocks.WHITE_SALT_STALAGMITE.get());
 
         tag(NimTags.SALT_BLOCKS)
                 .add(NimBlocks.SALT_CRYSTALS_RED.getKey())

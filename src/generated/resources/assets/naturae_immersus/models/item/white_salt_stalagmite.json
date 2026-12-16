@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "naturae_immersus:block/white_salt_stalagmite_tip"
+  }
+}
